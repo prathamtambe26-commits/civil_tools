@@ -1,22 +1,24 @@
-/* ================= CSS VARIABLES & THEME ================= */
 :root {
-    /* Color Palette: Dark Blue & Grey Industrial */
-    --bg-main: #0b1120;       
-    --bg-secondary: #111827;  
-    --bg-card: #151e32;       
-    --bg-input: #0f1524;
-    --border-color: #2a3449;  
-    --border-light: #374151;
+    /* Color Palette: Industrial-Seismic Dark */
+    --bg-main: #080808;       
+    --bg-secondary: #0e0e0e;  
+    --bg-card: #141414;       
+    --bg-input: #1a1a1a;
+    --border-color: rgba(255,255,255,0.07);  
+    --border-light: rgba(255,255,255,0.12);
     
-    --text-primary: #f3f4f6;  
-    --text-secondary: #9ca3af;
-    --text-muted: #6b7280;    
+    --text-primary: #f5f5f5;  
+    --text-secondary: #999999;
+    --text-muted: #555555;    
     
-    --accent: #3b82f6;        
-    --accent-hover: #2563eb;
-    --accent-light: #60a5fa;
+    --accent: #f97316;        
+    --accent-hover: #ea6c0a;
+    --accent-light: #fb923c;
+    --accent-dim: rgba(249,115,22,0.12);
     
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-heading: 'Syne', sans-serif;
+    --font-display: 'Bebas Neue', sans-serif;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --radius-sm: 6px;
     --radius-md: 10px;
@@ -33,6 +35,9 @@
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-main);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+    background-position: 0 0;
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -50,7 +55,7 @@ a {
 
 /* ================= TYPOGRAPHY ================= */
 .text-gradient {
-    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -77,10 +82,10 @@ a {
     position: fixed;
     top: 0;
     width: 100%;
-    background-color: rgba(11, 17, 32, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
     z-index: 1000;
     padding: 16px 0;
 }
@@ -94,16 +99,19 @@ a {
 .logo {
     display: flex;
     align-items: center;
-    font-size: 1.25rem;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: var(--text-primary);
 }
 
-.logo-icon {
+.logo-wave {
+    width: 34px;
+    height: 18px;
     color: var(--accent);
-    margin-right: 8px;
-    font-size: 1.1rem;
+    flex-shrink: 0;
 }
 
 .logo .accent {
@@ -132,25 +140,29 @@ a {
 }
 
 .badge {
-    display: inline-block;
-    padding: 4px 10px;
-    background-color: rgba(59, 130, 246, 0.1);
-    color: var(--accent-light);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-    border-radius: 100px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    margin-bottom: 16px;
-    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(249,115,22,0.25);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
 }
 
 .title {
-    font-size: 2.25rem;
-    font-weight: 800;
-    line-height: 1.2;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 400;
+    line-height: 0.95;
     margin-bottom: 16px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
 }
 
 .subtitle {
@@ -206,7 +218,7 @@ a {
     border-radius: var(--radius-sm);
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
 }
 
 /* ================= SECTIONS & PANELS ================= */
@@ -255,11 +267,12 @@ a {
     justify-content: center;
     width: 36px;
     height: 36px;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: var(--accent-dim);
+    border: 1px solid rgba(249,115,22,0.15);
     border-radius: 8px;
     margin-right: 12px;
     font-size: 1.1rem;
+    color: var(--accent);
 }
 
 .icon-box.sm {
@@ -270,8 +283,9 @@ a {
 }
 
 .extra_inputs {
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
     color: var(--text-primary);
     margin: 0;
 }
@@ -377,12 +391,12 @@ select {
 .btn-primary {
     background-color: var(--accent);
     color: #ffffff;
-    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+    box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.25);
 }
 
 .btn-primary:hover {
     background-color: var(--accent-hover);
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.23);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
     transform: translateY(-1px);
 }
 
@@ -426,17 +440,17 @@ select {
 
 /* ================= RESULTS SECTION ================= */
 .box_for_result {
-    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(21, 30, 50, 0.5) 100%);
+    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(20, 20, 20, 0.5) 100%);
     border: 1px solid var(--accent);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.15);
 }
 
 .result-header {
-    background: rgba(59, 130, 246, 0.1);
+    background: var(--accent-dim);
     padding: 16px 24px;
-    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    border-bottom: 1px solid rgba(249, 115, 22, 0.15);
 }
 
 .result-title {

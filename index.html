@@ -20,8 +20,7 @@
 </head>
 <body>
 
-    <!-- Grain noise overlay -->
-    <div class="grain"></div>
+    <!-- Background pattern applied on body -->
 
     <!-- NAVBAR -->
     <header class="navbar" id="navbar">
@@ -53,9 +52,9 @@
             </div>
 
             <h1 class="hero-title">
-                <span class="ht-line ht-1">Automate</span>
-                <span class="ht-line ht-2">Your Structural</span>
-                <span class="ht-line ht-3">Calculations</span>
+                <span class="ht-line ht-1">EarthQuake</span>
+                <span class="ht-line ht-2">Engineering</span>
+                <span class="ht-line ht-3">Calculation Tools</span>
             </h1>
 
             <p class="hero-subtitle">
@@ -145,58 +144,10 @@
                     </button>
                 </div>
 
-                <!-- RIGHT: Visual panel -->
-                <div class="tool-visual reveal-right">
-
-                    <!-- Response Spectrum Chart -->
-                    <div class="vis-block chart-block">
-                        <div class="vis-label">Response Spectrum — IS 1893</div>
-                        <svg class="rs-chart" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#f97316" stop-opacity="0.35"/>
-                                    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- grid -->
-                            <line x1="38" y1="15" x2="38" y2="140" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-                            <line x1="38" y1="140" x2="290" y2="140" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-                            <line x1="38" y1="60"  x2="290" y2="60"  stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="3,4"/>
-                            <line x1="38" y1="100" x2="290" y2="100" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="3,4"/>
-                            <line x1="110" y1="15" x2="110" y2="140" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="3,4"/>
-                            <line x1="190" y1="15" x2="190" y2="140" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="3,4"/>
-                            <!-- fill -->
-                            <path d="M38 115 L62 28 L110 28 Q155 28 195 75 Q235 115 290 135 L290 140 L38 140 Z" fill="url(#cg)"/>
-                            <!-- curve -->
-                            <path d="M38 115 L62 28 L110 28 Q155 28 195 75 Q235 115 290 135" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
-                            <!-- axis labels -->
-                            <text x="164" y="158" fill="rgba(255,255,255,0.3)" font-size="9" text-anchor="middle" font-family="DM Sans, sans-serif">Period T (s)</text>
-                            <text x="16" y="82" fill="rgba(255,255,255,0.3)" font-size="9" text-anchor="middle" font-family="DM Sans, sans-serif" transform="rotate(-90 16 82)">Sa/g</text>
-                        </svg>
-                    </div>
-
-                    <!-- Seismic Zone Grid -->
-                    <div class="vis-block zones-block">
-                        <div class="vis-label">Seismic Zones</div>
-                        <div class="zone-grid">
-                            <div class="zone z2"><span>II</span><small>Low</small></div>
-                            <div class="zone z3"><span>III</span><small>Moderate</small></div>
-                            <div class="zone z4"><span>IV</span><small>Severe</small></div>
-                            <div class="zone z5"><span>V</span><small>Very Severe</small></div>
-                        </div>
-                    </div>
-
-                    <!-- Formula -->
-                    <div class="vis-block formula-block">
-                        <div class="vis-label">Design Formula</div>
-                        <div class="formula-eq">V<sub>B</sub> = A<sub>h</sub> × W</div>
-                        <div class="formula-sub">A<sub>h</sub> = (Z / 2) × (I / R) × (Sa/g)</div>
-                    </div>
-
-                </div>
             </div>
         </div>
     </section>
+
 
     <!-- FEATURES -->
     <section id="features" class="section features-section">
