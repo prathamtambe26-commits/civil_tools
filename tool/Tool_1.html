@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Base Shear Calculator | EarthQuake</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tool_1.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">▲</span>EarthQuake<span class="accent">.</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#tools" class="active-link">Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="tool-header">
+            <div class="badge">IS 1893:2025 Standard</div>
+            <h2 class="title">Seismic Design Base Shear<br><span class="text-gradient">Equivalent Static Method</span></h2>
+            <p class="subtitle">Compute the total design base shear of a building and distribute forces along height accurately.</p>
+        </div>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <div class="tab active" id="tab1">1. Base Shear Calculation</div>
+                <div class="tab" id="tab2">2. Force Distribution</div>
+                <div class="tab-indicator"></div>
+            </div>
+        </div>
+
+        <!-- TAB 1: BASE SHEAR -->
+        <div id="baseShearSection">
+            <div class="grid-layout">
+                <!-- Basic Inputs Column -->
+                <div class="section">
+                    <div class="section-title-wrapper">
+                        <div class="icon-box">📊</div>
+                        <h3 class="extra_inputs">Basic Parameters</h3>
+                    </div>
+                    
+                    <div class="input-grid">
+                        <div class="field">
+                            <label>Seismic Zone</label>
+                            <select id="zone" class="form-control">
+                                <option>II</option>
+                                <option>III</option>
+                                <option>IV</option>
+                                <option>V</option>
+                                <option>VI</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Return Period (Years)</label>
+                            <input id="returnPeriod" type="number" class="form-control" placeholder="e.g. 50">
+                        </div>
+
+                        <div class="field">
+                            <label>Importance Factor (I)</label>
+                            <input id="importanceFactor" type="number" step="any" class="form-control" placeholder="e.g. 1.2">
+                        </div>
+
+                        <div class="field">
+                            <label>Seismic Weight (W) in kN</label>
+                            <input id="seismicWeight" type="number" step="any" class="form-control" placeholder="Total building weight">
+                        </div>
+
+                        <div class="field">
+                            <label>Response Reduction (R)</label>
+                            <input id="responseReductionFactor" type="number" step="any" class="form-control" placeholder="e.g. 5">
+                        </div>
+
+                        <div class="field">
+                            <label>Soil/Site Class</label>
+                            <select id="siteClass" class="form-control">
+                                <option>A or B (Hard)</option>
+                                <option>C (Medium)</option>
+                                <option>D (Soft)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Total Building Height (m)</label>
+                            <input id="height" type="number" step="any" class="form-control" placeholder="Above base">
+                        </div>
+
+                        <div class="field">
+                            <label>Plan Dimension X (m)</label>
+                            <input id="planX" type="number" step="any" class="form-control" placeholder="Length in X">
+                        </div>
+
+                        <div class="field">
+                            <label>Plan Dimension Y (m)</label>
+                            <input id="planY" type="number" step="any" class="form-control" placeholder="Length in Y">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Structural Elements Column -->
+                <div class="structural-column">
+                    <div class="section structural-section">
+                        <div class="section-title-wrapper">
+                            <div class="icon-box sm">⬛</div>
+                            <h3 class="extra_inputs">Concrete Columns</h3>
+                        </div>
+                        <div class="action-row">
+                            <div class="field mb-0">
+                                <label>Types by Dimension</label>
+                                <input id="columnTypes" type="number" class="form-control sm-input" placeholder="Count">
+                            </div>
+                            <button onclick="generateColumns()" class="btn btn-secondary btn-sm">Add</button>
+                        </div>
+                        <div id="columnInputs" class="dynamic-inputs"></div>
+                    </div>
+
+                    <div class="section structural-section">
+                        <div class="section-title-wrapper">
+                            <div class="icon-box sm">🧱</div>
+                            <h3 class="extra_inputs">X-Dir Shear Walls</h3>
+                        </div>
+                        <div class="action-row">
+                            <div class="field mb-0">
+                                <label>Number of Walls</label>
+                                <input id="shearXcount" type="number" class="form-control sm-input" placeholder="Count">
+                            </div>
+                            <button onclick="generateShearX()" class="btn btn-secondary btn-sm">Add</button>
+                        </div>
+                        <div id="shearXInputs" class="dynamic-inputs"></div>
+                    </div>
+
+                    <div class="section structural-section">
+                        <div class="section-title-wrapper">
+                            <div class="icon-box sm">🧱</div>
+                            <h3 class="extra_inputs">Y-Dir Shear Walls</h3>
+                        </div>
+                        <div class="action-row">
+                            <div class="field mb-0">
+                                <label>Number of Walls</label>
+                                <input id="shearYcount" type="number" class="form-control sm-input" placeholder="Count">
+                            </div>
+                            <button onclick="generateShearY()" class="btn btn-secondary btn-sm">Add</button>
+                        </div>
+                        <div id="shearYInputs" class="dynamic-inputs"></div>
+                    </div>
+
+                    <div class="section structural-section">
+                        <div class="section-title-wrapper">
+                            <div class="icon-box sm">🧱</div>
+                            <h3 class="extra_inputs">X-Dir Masonry Infill</h3>
+                        </div>
+                        <div class="action-row">
+                            <div class="field mb-0">
+                                <label>Number of Walls</label>
+                                <input id="infillXcount" type="number" class="form-control sm-input" placeholder="Count">
+                            </div>
+                            <button onclick="generateInfillX()" class="btn btn-secondary btn-sm">Add</button>
+                        </div>
+                        <div id="infillXInputs" class="dynamic-inputs"></div>
+                    </div>
+
+                    <div class="section structural-section">
+                        <div class="section-title-wrapper">
+                            <div class="icon-box sm">🧱</div>
+                            <h3 class="extra_inputs">Y-Dir Masonry Infill</h3>
+                        </div>
+                        <div class="action-row">
+                            <div class="field mb-0">
+                                <label>Number of Walls</label>
+                                <input id="infillYcount" type="number" class="form-control sm-input" placeholder="Count">
+                            </div>
+                            <button onclick="generateInfillY()" class="btn btn-secondary btn-sm">Add</button>
+                        </div>
+                        <div id="infillYInputs" class="dynamic-inputs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <div class="calc-action">
+                <button class="btn btn-primary btn-lg clc-btn w-full" onclick="calculate()">
+                    <span class="btn-icon">⚡</span> Run Calculation
+                </button>
+            </div>
+
+            <!-- Results -->
+            <div class="box_for_result">
+                <div class="result-header">
+                    <h3 class="result-title">Analysis Results</h3>
+                </div>
+                <div class="results">
+                    <div class="result-box">
+                        <div class="result-label">Base Shear X-Dir (V<sub>x</sub>)</div>
+                        <div id="vx" class="result-value text-gradient">—</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Base Shear Y-Dir (V<sub>y</sub>)</div>
+                        <div id="vy" class="result-value text-gradient">—</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Time Period X-Dir (T<sub>x</sub>)</div>
+                        <div id="tx" class="result-value">—</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Time Period Y-Dir (T<sub>y</sub>)</div>
+                        <div id="ty" class="result-value">—</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Seismic Coeff X (A<sub>hx</sub>)</div>
+                        <div id="Anhx" class="result-value">—</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Seismic Coeff Y (A<sub>hy</sub>)</div>
+                        <div id="Anhy" class="result-value">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: DISTRIBUTION -->
+        <div id="distributionSection" style="display:none;">
+            <div class="distribution-container">
+                <div class="section">
+                    <div class="section-title-wrapper">
+                        <div class="icon-box">🏢</div>
+                        <h3 class="extra_inputs">Vertical Force Distribution</h3>
+                    </div>
+
+                    <div class="dist-inputs-header">
+                        <div class="input-group">
+                            <label>Base Shear X (V<sub>x</sub>) [kN]</label>
+                            <input type="number" id="baseShearX" class="form-control">
+                        </div>
+                        <div class="input-group">
+                            <label>Base Shear Y (V<sub>y</sub>) [kN]</label>
+                            <input type="number" id="baseShearY" class="form-control">
+                        </div>
+                        <div class="input-group floor-gen-group">
+                            <label>Number of Floors</label>
+                            <div class="action-row">
+                                <input type="number" id="numFloors" class="form-control">
+                                <button onclick="generateFloors()" class="btn btn-secondary">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="floorsInputArea" class="floors-container"></div>
+                </div>
+                
+                <div class="calc-action mt-4">
+                    <button class="btn btn-primary btn-lg clc-btn w-full" onclick="calculateDistribution()">
+                        <span class="btn-icon">📐</span> Calculate Distribution
+                    </button>
+                </div>
+
+                <div id="resultsArea" class="dist-results-area"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER INFO -->
+        <footer class="tool-footer">
+            <div class="section_copyright">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="logo">
+                            <span class="logo-icon">▲</span>EarthQuake<span class="accent">.</span>
+                        </div>
+                        <p class="cright">© 2026 BaseShear Tool.<br>Built for engineers, designed for precision.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-heading">Scientific Advisor</h4>
+                        <p class="cright">Dr. Mangeshkumar R. Shendkar<br><span class="text-muted">PhD in Structural Eng. (IIT-BHU)<br>MIT-WPU Pune</span></p>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-heading">Lead Developer</h4>
+                        <p class="cright">Prathamesh Prasad Tambe<br><span class="text-muted">B.Tech ECE (AI/ML) MIT-WPU</span></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- MAIN LOGIC -->
+    <script src="tool_1.js"></script>
+    
+    <!-- TAB LOGIC -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tab1 = document.getElementById("tab1");
+        const tab2 = document.getElementById("tab2");
+        const indicator = document.querySelector(".tab-indicator");
+        const baseSection = document.getElementById("baseShearSection");
+        const distSection = document.getElementById("distributionSection");
+
+        tab1.addEventListener("click", function () {
+            baseSection.style.display = "block";
+            distSection.style.display = "none";
+            tab1.classList.add("active");
+            tab2.classList.remove("active");
+            indicator.style.transform = "translateX(0)";
+            
+            // Subtle animation for section load
+            baseSection.style.animation = "fadeIn 0.4s ease forwards";
+        });
+
+        tab2.addEventListener("click", function () {
+            baseSection.style.display = "none";
+            distSection.style.display = "block";
+            tab2.classList.add("active");
+            tab1.classList.remove("active");
+            indicator.style.transform = "translateX(100%)";
+            
+            // Subtle animation for section load
+            distSection.style.animation = "fadeIn 0.4s ease forwards";
+        });
+    });
+    </script>
+</body>
+</html>

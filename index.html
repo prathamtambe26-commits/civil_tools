@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarthQuake Engineering | Civil Automation</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main_page.css">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7HMMNDWQP0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7HMMNDWQP0');
+    </script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">▲</span>EarthQuake<span class="accent">.</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#tools">Tools</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#tools" class="btn btn-primary nav-cta">Get Started</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero relative">
+        <div class="hero-bg-grid"></div>
+        <div class="container hero-content">
+            <div class="badge">Next-Gen Civil Engineering Tools</div>
+            <h1 class="hero-title">Automate your structural<br><span class="text-gradient">calculations</span></h1>
+            <p class="hero-subtitle">Accurate, fast, and compliant IS Code-based calculators designed for modern civil engineers. Reduce manual errors and accelerate your workflow.</p>
+            <div class="hero-actions">
+                <a href="#tools" class="btn btn-primary btn-lg">Explore Tools</a>
+                <a href="#features" class="btn btn-outline btn-lg">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS GRID -->
+    <section id="tools" class="section bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Engineering Tools Toolkit</h2>
+                <p class="section-description">Professional-grade automation tools for complex structural analysis.</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Tool 1 -->
+                <div class="tool-card">
+                    <div class="tool-icon">🏢</div>
+                    <h3 class="tool-title">Base Shear Calculator</h3>
+                    <p class="tool-desc">Compute total design base shear per IS 1893:2025 guidelines. Automates standard calculations based on seismic zone, soil type, and structural weight.</p>
+                    <button onclick="openBaseShear()" class="btn btn-text">Launch Tool &rarr;</button>
+                </div>
+                <!-- Tool 2 -->
+                <div class="tool-card">
+                    <div class="tool-icon">🏗️</div>
+                    <h3 class="tool-title">Shear Wall Analyzer</h3>
+                    <p class="tool-desc">Calculate shear wall parameters, structural response, and lateral load distribution for multi-story buildings.</p>
+                    <button class="btn btn-text">Launch Tool &rarr;</button>
+                </div>
+                <!-- Tool 3 -->
+                <div class="tool-card inactive">
+                    <div class="tool-icon">🏛️</div>
+                    <h3 class="tool-title">Column Load Estimator</h3>
+                    <p class="tool-desc">Quickly estimate axial loads and moments on structural columns across different floor levels.</p>
+                    <button class="btn btn-disabled" disabled>Coming Soon</button>
+                </div>
+                <!-- Tool 4 -->
+                <div class="tool-card inactive">
+                    <div class="tool-icon">🌉</div>
+                    <h3 class="tool-title">Beam Deflection</h3>
+                    <p class="tool-desc">Determine maximum deflection and bending moments for simply supported and continuous beams.</p>
+                    <button class="btn btn-disabled" disabled>Coming Soon</button>
+                </div>
+                <!-- Tool 5 -->
+                <div class="tool-card inactive">
+                    <div class="tool-icon">📐</div>
+                    <h3 class="tool-title">Retaining Wall Stability</h3>
+                    <p class="tool-desc">Analyze sliding, overturning, and bearing capacity factors for cantilever retaining walls.</p>
+                    <button class="btn btn-disabled" disabled>Coming Soon</button>
+                </div>
+                <!-- Tool 6 -->
+                <div class="tool-card inactive">
+                    <div class="tool-icon">🕳️</div>
+                    <h3 class="tool-title">Foundation Settlement</h3>
+                    <p class="tool-desc">Predict immediate and consolidation settlement for shallow foundations on various soil strata.</p>
+                    <button class="btn btn-disabled" disabled>Coming Soon</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose EarthQuake</h2>
+                <p class="section-description">Built for precision, designed for speed.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h4>IS Code Compliance</h4>
+                    <p>All calculations strictly follow the latest Indian Standard codes (e.g., IS 1893:2025) for complete accuracy.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h4>Instant Results</h4>
+                    <p>Eliminate hours of manual computation. Retrieve precise engineering metrics in a matter of seconds.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h4>Workflow Automation</h4>
+                    <p>Streamlined interfaces reduce input errors and standardize the design process across your engineering team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">▲</span>EarthQuake<span class="accent">.</span>
+                    </a>
+                    <p class="footer-desc">Next-generation automation tools for the modern civil engineer. Professional, accurate, and incredibly fast.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get In Touch</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-role">Design</span>
+                            <a href="mailto:mangesh.shendkar94@gmail.com">mangesh.shendkar94@gmail.com</a>
+                        </li>
+                        <li>
+                            <span class="contact-role">Engineering</span>
+                            <a href="mailto:prathamtambe26@gmail.com">prathamtambe26@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EarthQuake Engineering Calculators. All rights reserved.</p>
+                <p>Built for Civil Engineers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main_page.js"></script>
+</body>
+</html>
