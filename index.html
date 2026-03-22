@@ -1,33 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EarthQuake Engineering | Civil Automation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="main_page.css">
+
+    <!-- Tool layout: 2-column grid for two cards -->
+    <style>
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 860px) {
+            .tool-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7HMMNDWQP0"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-7HMMNDWQP0');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-7HMMNDWQP0');
     </script>
 </head>
-<body>
 
-    <!-- Background pattern applied on body -->
+<body>
 
     <!-- NAVBAR -->
     <header class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="#" class="logo">
                 <svg class="logo-wave" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M2 10 L6 3 L10 16 L14 6 L18 14 L22 4 L26 13 L30 7 L34 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 10 L6 3 L10 16 L14 6 L18 14 L22 4 L26 13 L30 7 L34 10" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 EarthQuake<span class="accent-dot">.</span>
             </a>
@@ -65,7 +84,10 @@
             <div class="hero-actions">
                 <a href="#tool" class="btn btn-primary btn-lg">
                     Launch Calculator
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
                 </a>
                 <a href="#features" class="btn btn-outline btn-lg">Learn More</a>
             </div>
@@ -89,18 +111,20 @@
         </div>
 
         <div class="scroll-hint">
-            <div class="scroll-track"><div class="scroll-thumb"></div></div>
+            <div class="scroll-track">
+                <div class="scroll-thumb"></div>
+            </div>
             <span>scroll</span>
         </div>
     </section>
 
-    <!-- SINGLE TOOL SHOWCASE -->
+    <!-- TOOL SHOWCASE -->
     <section id="tool" class="section tool-section">
         <div class="container">
-            <div class="section-eyebrow">Engineering Tool</div>
+            <div class="section-eyebrow">Engineering Tools</div>
             <div class="tool-layout">
 
-                <!-- LEFT: Card -->
+                <!-- CARD 1: Static / Base Shear -->
                 <div class="tool-main-card reveal-left">
                     <div class="tmc-accent-bar"></div>
                     <div class="tmc-status">
@@ -109,18 +133,21 @@
 
                     <div class="tmc-icon">
                         <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="6" y="36" width="8" height="14" rx="2" fill="currentColor" opacity="0.25"/>
-                            <rect x="18" y="26" width="8" height="24" rx="2" fill="currentColor" opacity="0.4"/>
-                            <rect x="30" y="16" width="8" height="34" rx="2" fill="currentColor" opacity="0.6"/>
-                            <rect x="42" y="8"  width="8" height="42" rx="2" fill="currentColor" opacity="0.85"/>
-                            <line x1="4" y1="50" x2="52" y2="50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
-                            <path d="M4 34 Q14 22 22 28 Q30 34 38 18 Q44 8 52 6" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <rect x="6" y="36" width="8" height="14" rx="2" fill="currentColor" opacity="0.25" />
+                            <rect x="18" y="26" width="8" height="24" rx="2" fill="currentColor" opacity="0.4" />
+                            <rect x="30" y="16" width="8" height="34" rx="2" fill="currentColor" opacity="0.6" />
+                            <rect x="42" y="8" width="8" height="42" rx="2" fill="currentColor" opacity="0.85" />
+                            <line x1="4" y1="50" x2="52" y2="50" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" opacity="0.3" />
+                            <path d="M4 34 Q14 22 22 28 Q30 34 38 18 Q44 8 52 6" stroke="#f97316" stroke-width="2.5"
+                                stroke-linecap="round" fill="none" />
                         </svg>
                     </div>
 
                     <h2 class="tmc-title">Base Shear<br>Calculator</h2>
                     <p class="tmc-desc">
-                        Compute total design base shear per IS 1893:2025. Input seismic zone, soil type, importance factor, and structural weight — get V<sub>B</sub>, A<sub>h</sub>, and Sa/g instantly.
+                        Compute total design base shear per IS 1893:2025. Input seismic zone, soil type, importance
+                        factor, and structural weight — get V<sub>B</sub>, A<sub>h</sub>, and Sa/g instantly.
                     </p>
 
                     <div class="tmc-specs">
@@ -140,7 +167,71 @@
 
                     <button onclick="openBaseShear()" class="btn btn-primary btn-launch">
                         Launch Calculator
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- CARD 2: Dynamic Analysis -->
+                <div class="tool-main-card reveal-right">
+                    <div class="tmc-accent-bar"></div>
+                    <div class="tmc-status">
+                        <span class="status-dot"></span> Active
+                    </div>
+
+                    <div class="tmc-icon">
+                        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sine wave representing dynamic/modal response -->
+                            <path d="M4 28 Q10 8 16 28 Q22 48 28 28 Q34 8 40 28 Q46 48 52 28" stroke="#f97316"
+                                stroke-width="2.5" stroke-linecap="round" fill="none" />
+                            <!-- Mode shape bars -->
+                            <line x1="16" y1="28" x2="16" y2="48" stroke="currentColor" stroke-width="1.5" opacity="0.3"
+                                stroke-dasharray="3 2" />
+                            <line x1="28" y1="28" x2="28" y2="48" stroke="currentColor" stroke-width="1.5" opacity="0.3"
+                                stroke-dasharray="3 2" />
+                            <line x1="40" y1="28" x2="40" y2="48" stroke="currentColor" stroke-width="1.5" opacity="0.3"
+                                stroke-dasharray="3 2" />
+                            <!-- Dots at peaks -->
+                            <circle cx="4" cy="28" r="3" fill="#f97316" opacity="0.5" />
+                            <circle cx="16" cy="28" r="3.5" fill="#f97316" />
+                            <circle cx="28" cy="28" r="3.5" fill="#f97316" />
+                            <circle cx="40" cy="28" r="3.5" fill="#f97316" />
+                            <circle cx="52" cy="28" r="3" fill="#f97316" opacity="0.5" />
+                            <!-- Baseline -->
+                            <line x1="4" y1="48" x2="52" y2="48" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" opacity="0.25" />
+                        </svg>
+                    </div>
+
+                    <h2 class="tmc-title">Dynamic<br>Analysis</h2>
+                    <p class="tmc-desc">
+                        Modal superposition with SRSS combination per IS 1893:2025. Input free-vibration periods and
+                        mode shapes — get floor-wise design forces Q<sub>i</sub> and storey shears.
+                    </p>
+
+                    <div class="tmc-specs">
+                        <div class="spec">
+                            <span class="spec-k">Standard</span>
+                            <span class="spec-v">IS 1893 : 2025</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-k">Method</span>
+                            <span class="spec-v">SRSS Modal</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-k">Outputs</span>
+                            <span class="spec-v">Q<sub>i</sub>, V<sub>i</sub>, V<sub>B</sub></span>
+                        </div>
+                    </div>
+
+                    <button onclick="openDynamic()" class="btn btn-primary btn-launch">
+                        Launch Calculator
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
                     </button>
                 </div>
 
@@ -159,15 +250,21 @@
                 <div class="feat-card reveal-up" style="--delay: 0s">
                     <div class="feat-num">01</div>
                     <div class="feat-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
                     </div>
                     <h4>IS Code Compliance</h4>
-                    <p>All calculations follow the latest Indian Standard codes (IS 1893:2025) for complete regulatory accuracy.</p>
+                    <p>All calculations follow the latest Indian Standard codes (IS 1893:2025) for complete regulatory
+                        accuracy.</p>
                 </div>
                 <div class="feat-card reveal-up" style="--delay: 0.1s">
                     <div class="feat-num">02</div>
                     <div class="feat-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
                     </div>
                     <h4>Instant Results</h4>
                     <p>Eliminate hours of manual computation. Retrieve precise engineering metrics in seconds.</p>
@@ -175,10 +272,14 @@
                 <div class="feat-card reveal-up" style="--delay: 0.2s">
                     <div class="feat-num">03</div>
                     <div class="feat-icon">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
                     </div>
                     <h4>Workflow Automation</h4>
-                    <p>Streamlined input interfaces reduce errors and standardize your engineering process across teams.</p>
+                    <p>Streamlined input interfaces reduce errors and standardize your engineering process across teams.
+                    </p>
                 </div>
             </div>
         </div>
@@ -191,11 +292,13 @@
                 <div class="footer-brand">
                     <a href="#" class="logo footer-logo">
                         <svg class="logo-wave" viewBox="0 0 36 20" fill="none">
-                            <path d="M2 10 L6 3 L10 16 L14 6 L18 14 L22 4 L26 13 L30 7 L34 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 10 L6 3 L10 16 L14 6 L18 14 L22 4 L26 13 L30 7 L34 10" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         EarthQuake<span class="accent-dot">.</span>
                     </a>
-                    <p class="footer-desc">Next-generation automation tools for the modern civil engineer. Professional, accurate, and incredibly fast.</p>
+                    <p class="footer-desc">Next-generation automation tools for the modern civil engineer. Professional,
+                        accurate, and incredibly fast.</p>
                 </div>
                 <div class="footer-contact">
                     <h4>Get In Touch</h4>
@@ -220,60 +323,61 @@
 
     <script src="main_page.js"></script>
     <script>
-    /* ── Seismic Canvas Animation ── */
-    (function () {
-        const canvas = document.getElementById('seismicCanvas');
-        const ctx    = canvas.getContext('2d');
-        let W, H, t = 0;
+        /* ── Seismic Canvas Animation ── */
+        (function () {
+            const canvas = document.getElementById('seismicCanvas');
+            const ctx = canvas.getContext('2d');
+            let W, H, t = 0;
 
-        function resize() {
-            W = canvas.width  = canvas.offsetWidth;
-            H = canvas.height = canvas.offsetHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        function seismic(x, offset, amp) {
-            let y = Math.sin((x + offset) * 0.018) * amp * 0.5;
-            y    += Math.sin((x + offset) * 0.045) * amp * 0.25;
-            y    += Math.sin((x + offset) * 0.009) * amp * 0.7;
-            y    += Math.sin((x + offset) * 0.008) * Math.cos((x + offset) * 0.032) * amp * 1.2;
-            return y;
-        }
-
-        function drawLine(yBase, timeOffset, alpha, width, amp) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(249,115,22,${alpha})`;
-            ctx.lineWidth   = width;
-            for (let x = 0; x <= W; x++) {
-                const y = yBase + seismic(x, t + timeOffset, amp);
-                x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            function resize() {
+                W = canvas.width = canvas.offsetWidth;
+                H = canvas.height = canvas.offsetHeight;
             }
-            ctx.stroke();
-        }
+            window.addEventListener('resize', resize);
+            resize();
 
-        function frame() {
-            ctx.clearRect(0, 0, W, H);
-            drawLine(H * 0.35, 0,   0.06, 1.2, 18);
-            drawLine(H * 0.50, 180, 0.18, 2.0, 30);
-            drawLine(H * 0.65, 360, 0.06, 1.2, 18);
-            t += 0.6;
-            requestAnimationFrame(frame);
-        }
-        frame();
-    })();
+            function seismic(x, offset, amp) {
+                let y = Math.sin((x + offset) * 0.018) * amp * 0.5;
+                y += Math.sin((x + offset) * 0.045) * amp * 0.25;
+                y += Math.sin((x + offset) * 0.009) * amp * 0.7;
+                y += Math.sin((x + offset) * 0.008) * Math.cos((x + offset) * 0.032) * amp * 1.2;
+                return y;
+            }
 
-    /* ── Navbar scroll shrink ── */
-    window.addEventListener('scroll', () => {
-        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
-    });
+            function drawLine(yBase, timeOffset, alpha, width, amp) {
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(249,115,22,${alpha})`;
+                ctx.lineWidth = width;
+                for (let x = 0; x <= W; x++) {
+                    const y = yBase + seismic(x, t + timeOffset, amp);
+                    x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
 
-    /* ── Scroll reveal ── */
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-    }, { threshold: 0.12 });
+            function frame() {
+                ctx.clearRect(0, 0, W, H);
+                drawLine(H * 0.35, 0, 0.06, 1.2, 18);
+                drawLine(H * 0.50, 180, 0.18, 2.0, 30);
+                drawLine(H * 0.65, 360, 0.06, 1.2, 18);
+                t += 0.6;
+                requestAnimationFrame(frame);
+            }
+            frame();
+        })();
 
-    document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up, .section-eyebrow, .section-title-large').forEach(el => io.observe(el));
+        /* ── Navbar scroll shrink ── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        /* ── Scroll reveal ── */
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up, .section-eyebrow, .section-title-large').forEach(el => io.observe(el));
     </script>
 </body>
+
 </html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dynamic Base Shear | EarthQuake Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tool_2.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7HMMNDWQP0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7HMMNDWQP0');
+    </script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <svg class="logo-wave" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 10 L6 3 L10 16 L14 6 L18 14 L22 4 L26 13 L30 7 L34 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                EarthQuake<span class="accent">.</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#tool" class="active-link">Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+
+        <!-- Tool Header -->
+        <div class="tool-header">
+            <div class="badge">IS 1893:2025 — Dynamic Method</div>
+            <h2 class="title">Dynamic Base Shear<br><span class="text-gradient">Response Spectrum Method</span></h2>
+            <p class="subtitle">Modal analysis with SRSS combination. Input free-vibration properties per mode — get floor-wise design seismic forces Q<sub>i</sub>.</p>
+        </div>
+
+        <div id="inputsSection">
+
+            <div class="grid-layout">
+
+                <!-- LEFT: Seismic Parameters -->
+                <div class="section">
+                    <div class="section-title-wrapper">
+                        <div class="icon-box">📊</div>
+                        <h3 class="extra_inputs">Seismic Parameters</h3>
+                    </div>
+                    <div class="input-grid">
+
+                        <div class="field">
+                            <label>Seismic Zone</label>
+                            <select id="zone" class="form-control">
+                                <option value="II">Zone II</option>
+                                <option value="III">Zone III</option>
+                                <option value="IV">Zone IV</option>
+                                <option value="V" selected>Zone V</option>
+                                <option value="VI">Zone VI</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Return Period (years)</label>
+                            <select id="returnPeriod" class="form-control">
+                                <option value="75">75</option>
+                                <option value="175">175</option>
+                                <option value="275">275</option>
+                                <option value="475" selected>475</option>
+                                <option value="975">975</option>
+                                <option value="1275">1275</option>
+                                <option value="2475">2475</option>
+                                <option value="4975">4975</option>
+                                <option value="9975">9975</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Importance Factor (I)</label>
+                            <input id="importanceFactor" type="number" step="0.1" min="1" value="1.0" class="form-control">
+                        </div>
+
+                        <div class="field">
+                            <label>Response Reduction Factor (R)</label>
+                            <input id="responseReductionFactor" type="number" step="0.5" min="1" value="5" class="form-control">
+                        </div>
+
+                        <div class="field">
+                            <label>Soil / Site Class</label>
+                            <select id="siteClass" class="form-control">
+                                <option value="A or B">A or B — Hard / Rock</option>
+                                <option value="C" selected>C — Medium Soil</option>
+                                <option value="D">D — Soft Soil</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT: Structure Definition -->
+                <div class="structural-column">
+
+                    <div class="section structural-section">
+                        <div class="section-title-wrapper">
+                            <div class="icon-box">🏗️</div>
+                            <h3 class="extra_inputs">Structure Definition</h3>
+                        </div>
+                        <div class="input-grid">
+                            <div class="field">
+                                <label>Number of Floors (n)</label>
+                                <input type="number" id="numFloors" min="1" max="50" placeholder="e.g. 4" class="form-control">
+                            </div>
+                            <div class="field">
+                                <label>Number of Modes (k)</label>
+                                <input type="number" id="numModes" min="1" max="15" placeholder="e.g. 3" value="3" class="form-control">
+                            </div>
+                        </div>
+                        <div style="margin-top:16px">
+                            <button class="btn btn-secondary w-full" onclick="generateInputMatrix()" style="padding:11px">
+                                ⚙️ &nbsp;Generate Input Matrix
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Natural Periods (generated) -->
+                    <div class="section structural-section" id="periodSection">
+                        <div class="section-title-wrapper" style="margin-bottom:16px">
+                            <div class="icon-box sm">T</div>
+                            <h3 class="extra_inputs" style="font-size:1.05rem">Natural Periods</h3>
+                        </div>
+                        <div id="periodGrid" class="input-grid"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal Matrix (generated, full-width) -->
+            <div class="section" id="modalDataSection">
+                <div class="section-title-wrapper">
+                    <div class="icon-box">φ</div>
+                    <h3 class="extra_inputs">Floor Weights &amp; Mode Shapes</h3>
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:18px;">
+                    Enter floor seismic weights and the mode shape ordinate φ<sub>ik</sub> for each floor in each mode.
+                    Roof floor (top) is typically normalised to φ = 1.0 for Mode 1.
+                </p>
+                <div class="table-scroll-wrap">
+                    <table class="matrix-table" id="modalMatrixTable"></table>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <div class="calc-action mt-4">
+                <button class="btn btn-primary btn-lg w-full" onclick="calculateDynamic()">
+                    <span class="btn-icon">⚡</span> Run Dynamic Analysis
+                </button>
+            </div>
+
+            <!-- Results (inline, same page) -->
+            <div id="resultsSection" style="display:none;">
+                <div class="section">
+                    <div class="section-title-wrapper">
+                        <div class="icon-box">📈</div>
+                        <h3 class="extra_inputs">Analysis Results</h3>
+                    </div>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+
+        </div><!-- /inputsSection -->
+
+
+        <!-- Footer -->
+        <footer class="tool-footer">
+            <div class="section_copyright">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="logo" style="margin-bottom:10px">
+                            <svg class="logo-wave" viewBox="0 0 36 20" fill="none">
+                                <path d="M2 10 L6 3 L10 16 L14 6 L18 14 L22 4 L26 13 L30 7 L34 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            EarthQuake<span class="accent">.</span>
+                        </div>
+                        <p class="cright">© 2026 EarthQuake Engineering Calculators.<br>Dynamic Analysis per IS 1893:2025.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-heading">Scientific Advisor</h4>
+                        <p class="cright">Dr. Mangeshkumar R. Shendkar<br><span class="text-muted">PhD in Structural Eng. (IIT-BHU)<br>MIT-WPU Pune</span></p>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-heading">Lead Developer</h4>
+                        <p class="cright">Prathamesh Prasad Tambe<br><span class="text-muted">B.Tech ECE (AI/ML) MIT-WPU</span></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /main-content -->
+
+    <script src="tool_2.js"></script>
+
+</body>
+</html>
