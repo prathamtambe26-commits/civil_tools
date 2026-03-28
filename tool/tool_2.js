@@ -183,8 +183,8 @@ function calculateDynamic() {
     window._dynResults = { n, k, W, T, SaG, Ah, Pk, Mk, Qik, Vik, Vi, Qi, VB, Z, I, R, zone, site };
     renderResults();
 
-    /* Switch to Results tab */
-    switchTab2(1);
+    /* Show Results section */
+    document.getElementById('resultsSection').style.display = 'block';
     document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
